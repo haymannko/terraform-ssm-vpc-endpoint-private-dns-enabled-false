@@ -30,7 +30,27 @@ resource "aws_route" "fevpc_private_subnet01_to_bevpc_private_subnet01" {
 
   route_table_id = aws_route_table.frontend_private_rtb01.id
 
-  destination_cidr_block = var.backend_private_subnet_cidr[0]
+  destination_cidr_block = var.backend_vpc_address_space
+
+  vpc_peering_connection_id = aws_vpc_peering_connection.fevpc_peering_bevpc.id
+
+}
+
+resource "aws_route" "fevpc_private_subnet02_to_bevpc_private_subnet02" {
+
+  route_table_id = aws_route_table.frontend_private_rtb02.id
+
+  destination_cidr_block = var.backend_vpc_address_space
+
+  vpc_peering_connection_id = aws_vpc_peering_connection.fevpc_peering_bevpc.id
+
+}
+
+resource "aws_route" "fevpc_private_subnet03_to_bevpc_private_subnet03" {
+
+  route_table_id = aws_route_table.frontend_private_rtb03.id
+
+  destination_cidr_block = var.backend_vpc_address_space
 
   vpc_peering_connection_id = aws_vpc_peering_connection.fevpc_peering_bevpc.id
 
@@ -40,7 +60,27 @@ resource "aws_route" "bevpc_private_subnet01_to_fevpc_private_subnet01" {
 
   route_table_id = aws_route_table.backend_private_rtb01.id
 
-  destination_cidr_block = var.frontend_private_subnet_cidr[0]
+  destination_cidr_block = var.frontend_vpc_address_space
+
+  vpc_peering_connection_id = aws_vpc_peering_connection.fevpc_peering_bevpc.id
+
+}
+
+resource "aws_route" "bevpc_private_subnet02_to_fevpc_private_subnet02" {
+
+  route_table_id = aws_route_table.backend_private_rtb02.id
+
+  destination_cidr_block = var.frontend_vpc_address_space
+
+  vpc_peering_connection_id = aws_vpc_peering_connection.fevpc_peering_bevpc.id
+
+}
+
+resource "aws_route" "bevpc_private_subnet03_to_fevpc_private_subnet03" {
+
+  route_table_id = aws_route_table.backend_private_rtb03.id
+
+  destination_cidr_block = var.frontend_vpc_address_space
 
   vpc_peering_connection_id = aws_vpc_peering_connection.fevpc_peering_bevpc.id
 

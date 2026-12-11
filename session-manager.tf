@@ -255,10 +255,25 @@ resource "aws_security_group" "vpc_endpoint_sg" {
   }
 }
 
-# Ingress rule for HTTPS traffic from VPC
+# Ingress rule for HTTPS traffic from frontend VPC
 resource "aws_vpc_security_group_ingress_rule" "vpc_endpoint_https_ingress" {
   security_group_id = aws_security_group.vpc_endpoint_sg.id
   cidr_ipv4         = var.frontend_vpc_address_space
+  from_port         = 443
+  to_port           = 443
+  ip_protocol       = "tcp"
+  description       = "HTTPS from VPC for Session Manager"
+
+  tags = {
+    Name        = "${var.frontend_prefix}-vpc-endpoint-https-ingress"
+    environment = var.frontend_environment
+  }
+}
+
+# Ingress rule for HTTPS traffic from backend VPC
+resource "aws_vpc_security_group_ingress_rule" "vpc_endpoint_https_ingress_backend" {
+  security_group_id = aws_security_group.vpc_endpoint_sg.id
+  cidr_ipv4         = var.backend_vpc_address_space
   from_port         = 443
   to_port           = 443
   ip_protocol       = "tcp"

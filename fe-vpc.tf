@@ -165,7 +165,7 @@ resource "aws_route_table" "frontend_private_rtb01" {
 # }
 
 resource "aws_route_table_association" "frontend_private_subnet01_association" {
-  subnet_id      = aws_subnet.frontend_private_subnet01.id
+  subnet_id     = aws_subnet.frontend_private_subnet01.id
   route_table_id = aws_route_table.frontend_private_rtb01.id
 }
 
@@ -189,7 +189,7 @@ resource "aws_route_table" "frontend_private_rtb02" {
 # }
 
 resource "aws_route_table_association" "frontend_private_subnet02_association" {
-  subnet_id      = aws_subnet.frontend_private_subnet02.id
+  subnet_id     = aws_subnet.frontend_private_subnet02.id
   route_table_id = aws_route_table.frontend_private_rtb02.id
 }
 
@@ -213,7 +213,7 @@ resource "aws_route_table" "frontend_private_rtb03" {
 # }
 
 resource "aws_route_table_association" "frontend_private_subnet03_association" {
-  subnet_id      = aws_subnet.frontend_private_subnet03.id
+  subnet_id     = aws_subnet.frontend_private_subnet03.id
   route_table_id = aws_route_table.frontend_private_rtb03.id
 }
 
@@ -387,7 +387,7 @@ resource "aws_route_table" "backend_private_rtb01" {
 # }
 
 resource "aws_route_table_association" "backend_private_subnet01_association" {
-  subnet_id      = aws_subnet.backend_private_subnet01.id
+  subnet_id     = aws_subnet.backend_private_subnet01.id
   route_table_id = aws_route_table.backend_private_rtb01.id
 }
 
@@ -411,7 +411,7 @@ resource "aws_route_table" "backend_private_rtb02" {
 # }
 
 resource "aws_route_table_association" "backend_private_subnet02_association" {
-  subnet_id      = aws_subnet.backend_private_subnet02.id
+  subnet_id     = aws_subnet.backend_private_subnet02.id
   route_table_id = aws_route_table.backend_private_rtb02.id
 }
 
@@ -435,6 +435,6 @@ resource "aws_route_table" "backend_private_rtb03" {
 # }
 
 resource "aws_route_table_association" "backend_private_subnet03_association" {
-  subnet_id      = aws_subnet.backend_private_subnet03.id
+  subnet_id     = aws_subnet.backend_private_subnet03.id
   route_table_id = aws_route_table.backend_private_rtb03.id
 }
